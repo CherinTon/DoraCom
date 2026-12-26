@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoraCom.Core", "..\DoraCom.Core\DoraCom.Core.csproj", "{9DE0F0B3-4654-46B8-A9E2-C2FA73F6A8EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoraCom.Login", "..\DoraCom.Login\DoraCom.Login.csproj", "{60B59EAC-7135-4410-A642-E6A5A80D58B7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoraCom.HR", "DoraCom.HR\DoraCom.HR.csproj", "{7FB5C8E1-D939-4FDA-B112-7B71A5693AB3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9DE0F0B3-4654-46B8-A9E2-C2FA73F6A8EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9DE0F0B3-4654-46B8-A9E2-C2FA73F6A8EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9DE0F0B3-4654-46B8-A9E2-C2FA73F6A8EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9DE0F0B3-4654-46B8-A9E2-C2FA73F6A8EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{60B59EAC-7135-4410-A642-E6A5A80D58B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{60B59EAC-7135-4410-A642-E6A5A80D58B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{60B59EAC-7135-4410-A642-E6A5A80D58B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{60B59EAC-7135-4410-A642-E6A5A80D58B7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7FB5C8E1-D939-4FDA-B112-7B71A5693AB3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7FB5C8E1-D939-4FDA-B112-7B71A5693AB3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7FB5C8E1-D939-4FDA-B112-7B71A5693AB3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7FB5C8E1-D939-4FDA-B112-7B71A5693AB3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C5199FF1-4F7C-4EF5-95B5-A18E3E11B4DA}
+	EndGlobalSection
+EndGlobal
