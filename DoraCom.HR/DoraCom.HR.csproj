@@ -16,4 +16,10 @@
     <ProjectReference Include="..\..\DoraCom.Core\DoraCom.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Images\background.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

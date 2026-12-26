@@ -31,26 +31,6 @@ namespace DoraCom.HR
             cboTitle.DataSource = TitleCatalog.Titles;
             cboTitle.SelectedIndex = 0;      // mặc định chọn "Nhân viên"
 
-            //if (_editId == null)
-            //{
-            //    Text = "Thêm nhân viên";
-            //    txtStaffId.Text = StaffService.GenerateId(DateTime.Today);
-            //    txtStaffId.ReadOnly = true;     // mã do hệ thống cấp, không cho gõ tay
-            //    dtpBirth.Value = new DateTime(2000, 1, 1);
-            //    dtpStart.Value = DateTime.Today;
-            //    return;
-            //}
-
-            //Text = "Cập nhật nhân viên";
-            //var s = StaffService.Get(_editId);
-            //if (s == null)
-            //{
-            //    MessageBox.Show("Không tìm thấy nhân viên");
-            //    DialogResult = DialogResult.Cancel;
-            //    Close();
-            //    return;
-            //}
-
             if (_editId == null)
             {
                 // ----- THÊM MỚI -----
@@ -81,19 +61,6 @@ namespace DoraCom.HR
                 txtStaffId.Focus();
                 txtStaffId.SelectAll();
             }
-
-            //txtStaffId.Text = s.StaffId;
-            //txtStaffId.ReadOnly = true;            // không cho đổi mã khi sửa
-            //txtName.Text = s.HoTen;
-            //dtpBirth.Value = s.NgaySinh.ToDateTime(TimeOnly.MinValue);
-            //cboGender.SelectedItem = s.GioiTinh;
-            //txtPhone.Text = s.Phone;
-            //txtEmail.Text = s.Email;
-            //txtAddress.Text = s.DiaChi;
-            //cboTitle.Text = s.ChucVu;
-            //cboDept.SelectedItem = s.DeptName;
-            //dtpStart.Value = s.StartDate.ToDateTime(TimeOnly.MinValue);
-            //numLcb.Value = s.Lcb;
         }
         //Nạp dữ liệu nhân viên vào form
         private bool LoadStaffToForm(string id)
@@ -212,7 +179,7 @@ namespace DoraCom.HR
 
         private void txtStaffId_Enter(object sender, EventArgs e)
         {
-            if (txtStaffId.ReadOnly) txtName.Focus();   // đẩy con trỏ sang ô Họ tê
+            if (txtStaffId.ReadOnly) txtName.Focus();   // đẩy con trỏ sang ô Họ tên
         }
     }
 }

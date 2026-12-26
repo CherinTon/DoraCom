@@ -68,7 +68,6 @@
             userBar.Name = "userBar";
             userBar.Size = new Size(440, 75);
             userBar.TabIndex = 4;
-            userBar.Load += userBar_Load;
             // 
             // txtSearch
             // 
@@ -84,6 +83,7 @@
             // lblBrand
             // 
             lblBrand.AutoSize = true;
+            lblBrand.Cursor = Cursors.Hand;
             lblBrand.Font = new Font("SVN-Zero", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblBrand.ForeColor = SystemColors.ButtonFace;
             lblBrand.Location = new Point(15, 10);
@@ -91,6 +91,7 @@
             lblBrand.Size = new Size(116, 32);
             lblBrand.TabIndex = 3;
             lblBrand.Text = "DoraCom";
+            lblBrand.Click += lblBrand_Click;
             // 
             // pnlLeft
             // 
@@ -180,7 +181,6 @@
             pnlContent.Name = "pnlContent";
             pnlContent.Size = new Size(1284, 587);
             pnlContent.TabIndex = 2;
-            pnlContent.Paint += panel4_Paint;
             // 
             // dgvNhanVien
             // 
@@ -189,7 +189,6 @@
             dgvNhanVien.Name = "dgvNhanVien";
             dgvNhanVien.Size = new Size(1046, 514);
             dgvNhanVien.TabIndex = 0;
-            dgvNhanVien.CellContentClick += dgvNhanVien_CellContentClick;
             // 
             // frmHR
             // 
@@ -227,7 +226,6 @@
         private Button btnMenuTime;
         private Button btnMenuPayroll;
         private DataGridView dgvNhanVien;
-       // private Core.ucUserBar userBar;
         private Core.ucUserBar userBar;
     }
 }

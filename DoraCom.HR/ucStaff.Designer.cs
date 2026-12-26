@@ -58,6 +58,8 @@
             // dgvStaff
             // 
             dgvStaff.AllowUserToAddRows = false;
+            dgvStaff.AllowUserToDeleteRows = false;
+            dgvStaff.AllowUserToResizeRows = false;
             dgvStaff.BackgroundColor = SystemColors.ActiveCaption;
             dgvStaff.BorderStyle = BorderStyle.None;
             dgvStaff.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;

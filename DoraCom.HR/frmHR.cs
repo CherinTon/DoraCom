@@ -1,4 +1,7 @@
-﻿using System;
+﻿//using DocumentFormat.OpenXml.Drawing;
+//using DocumentFormat.OpenXml.Wordprocessing;
+using DoraCom.Core;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,7 +10,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DoraCom.Core;
 
 namespace DoraCom.HR
 {
@@ -24,10 +26,10 @@ namespace DoraCom.HR
             userBar.LogoutRequested += (s, e) => DialogResult = DialogResult.Abort;
             userBar.BringToFront();
             // Thêm thanh người dùng + nút Đăng xuất
-            //var userBar = new DoraCom.Core.ucUserBar { Dock = DockStyle.Right, Width = 330 };
-            //userBar.LogoutRequested += (s, e) => DialogResult = DialogResult.Abort;
-            //pnlTop.Controls.Add(userBar);
-
+            DoubleBuffered = true;
+            SetDoubleBuffered(pnlContent);
+            SetDoubleBuffered(pnlTop);
+            SetDoubleBuffered(pnlLeft);
             //Cherin 25/12/2026 Thêm kéo thả menubar bên trái
             var splitter = new Splitter
             {
@@ -52,8 +54,46 @@ namespace DoraCom.HR
             }
             //lblUser.Text = AuthService.Current!.HoTen;
             LayoutTopBar();
-            ShowPage(new ucStaff(), btnMenuStaff);   // trang mặc định
+            ShowHome();   // trang mặc định
         }
+        //Cherin 25/12/2026 (added) Thêm biến lưu ảnh nền để không đọc lại từ đĩa mỗi lần về trang Home
+        private Image? _homeImage;
+
+        private void ShowHome()
+        {
+            pnlContent.Controls.Clear();
+            _currentPage?.Dispose();
+            _currentPage = null;
+
+            if (_activeButton != null) _activeButton.BackColor = _menuNormal;
+            _activeButton = null;
+            txtSearch.Clear();
+
+            if (_homeImage == null)
+            {
+                string path = Path.Combine(AppContext.BaseDirectory, "Images", "background.png");
+                //MessageBox.Show(path + "\n" + File.GetLastWriteTime(path));
+                if (File.Exists(path))
+                {
+                    // Đọc vào bộ nhớ để không khóa file ảnh trên đĩa
+                    using var fs = new FileStream(path, FileMode.Open, FileAccess.Read);
+                    _homeImage = new Bitmap(fs);
+                }
+            }
+
+            pnlContent.BackColor = Color.White;
+            pnlContent.BackgroundImage = _homeImage;
+            pnlContent.BackgroundImageLayout = ImageLayout.Stretch;   // Kéo đầy khung, có thể méo
+            //Zoom Vừa khung, giữ tỉ lệ, có thể chừa viền hai bên
+            //Stretch Kéo đầy khung, có thể méo
+            //Center Giữ nguyên cỡ, đặt giữa
+            //Tile    Lát gạch lặp lại
+        }
+        // Cherin 25/12/2026 (added) Tắt nhấp nháy khi đổi trang
+        private static void SetDoubleBuffered(Control c) =>
+        typeof(Control).GetProperty("DoubleBuffered",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .SetValue(c, true);
         // Hàm tự viết: thay nội dung vùng giữa và tô màu nút đang chọn
         private void ShowPage(UserControl page, Button menuButton)
         {
@@ -66,14 +106,14 @@ namespace DoraCom.HR
             if (_activeButton != null) _activeButton.BackColor = _menuNormal;
             menuButton.BackColor = _menuActive;
             _activeButton = menuButton;
-
+            pnlContent.BackgroundImage = null;
             txtSearch.Clear();
         }
 
-        private void panel4_Paint(object sender, PaintEventArgs e)
-        {
+        //private void panel4_Paint(object sender, PaintEventArgs e)
+        //{
 
-        }
+        //}
 
         private void btnMenuStaff_Click(object sender, EventArgs e)
         {
@@ -87,10 +127,6 @@ namespace DoraCom.HR
         // Căn ô tìm kiếm ra giữa thanh trên, tên người dùng sát mép phải
         private void LayoutTopBar()
         {   //Cherin 25/12/2026 (added) Căn ô tìm kiếm ra giữa thanh trên, tên người dùng sát mép phải
-            int leftEdge = lblBrand.Right + 20;                 // sau chữ DORACOM
-            int rightEdge = pnlTop.Width - userBar.Width - 20;  // trước thanh người dùng
-            int free = rightEdge - leftEdge;
-
             userBar.Left = pnlTop.Width - userBar.Width - 10;
             userBar.Top = (pnlTop.Height - userBar.Height) / 2;
 
@@ -103,16 +139,6 @@ namespace DoraCom.HR
             txtSearch.Width = Math.Max(150, Math.Min(500, half * 2));
             txtSearch.Left = center - txtSearch.Width / 2;
             txtSearch.Top = (pnlTop.Height - txtSearch.Height) / 2;
-
-            //txtSearch.Left = (pnlTop.Width - txtSearch.Width) / 2;
-            //txtSearch.Top = (pnlTop.Height - txtSearch.Height) / 2;
-            //Cherin 25/12/2026  (added) Căn nút đăng xuất và tên người dùng ra mép phải
-            //btnLogout.Left = pnlTop.Width - btnLogout.Width - 20;
-            // btnLogout.Top = (pnlTop.Height - btnLogout.Height) / 2;
-
-
-            //lblUser.Left = pnlTop.Width - lblUser.Width - 20;
-            //lblUser.Top = (pnlTop.Height - lblUser.Height) / 2;
         }
 
         private void pnlTop_Resize(object sender, EventArgs e)
@@ -120,29 +146,15 @@ namespace DoraCom.HR
             LayoutTopBar();
         }
 
-        private void lblUser_Click(object sender, EventArgs e)
+        private void lblBrand_Click(object sender, EventArgs e)
         {
-
+            ShowHome();
         }
-
-        
-        private void dgvNhanVien_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        //Cherin 25/12/2026 (added) Giải phóng ảnh nền khi đóng form
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
-
+            base.OnFormClosed(e);
+            _homeImage?.Dispose();
         }
-
-        private void userBar_Load(object sender, EventArgs e)
-        {
-
-        }
-        //Cherin 25/12/2026 (Deleted) Gắn sự kiện đăng xuất của ucUserBar vào DialogResult của frmHR
-        //private void btnLogout_Click(object sender, EventArgs e)
-        //{
-        //    var ok = MessageBox.Show("Bạn muốn đăng xuất?", "Đăng xuất",
-        //        MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-        //    if (ok != DialogResult.Yes) return;
-
-        //    DialogResult = DialogResult.Abort;   // báo cho frmMain biết đây là đăng xuất
-        //}
     }
 }

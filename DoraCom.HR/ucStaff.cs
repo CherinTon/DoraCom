@@ -11,6 +11,10 @@ namespace DoraCom.HR
         public ucStaff()
         {
             InitializeComponent();
+            //Cherin 26/12/2026: Bật double buffering cho bảng để cuộn và vẽ mượt hơn
+            typeof(DataGridView).GetProperty("DoubleBuffered",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .SetValue(dgvStaff, true);
             //Thiết kế nút theo màu sắc bootstrap
             StyleButton(btnAdd, Color.FromArgb(40, 167, 69));
             StyleButton(btnEdit, Color.FromArgb(31, 111, 190));
@@ -217,17 +221,22 @@ namespace DoraCom.HR
         //Thêm số thứ tự cho các dòng trong DataGridView
         private void dgvStaff_RowPostPaint(object sender, DataGridViewRowPostPaintEventArgs e)
         {
-            if (dgvStaff.Columns.Contains("STT"))
-                dgvStaff.Rows[e.RowIndex].Cells["STT"].Value = e.RowIndex + 1;
+            if (!dgvStaff.Columns.Contains("STT")) return;
+            var cell = dgvStaff.Rows[e.RowIndex].Cells["STT"];
+            int n = e.RowIndex + 1;
+            if (cell.Value is not int v || v != n) cell.Value = n;
         }
         //Cherin 26/12/2026: những nhân viên đã nghỉ việc sẽ hiển thị chữ màu xám và in nghiêng
+        private Font? _italicFont;
         private void dgvStaff_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
         {
+
             if (e.RowIndex < 0 || !dgvStaff.Columns.Contains("Ngày nghỉ việc")) return;
             if (dgvStaff.Rows[e.RowIndex].Cells["Ngày nghỉ việc"].Value is not (null or DBNull))
             {
                 e.CellStyle.ForeColor = Color.Gray;
-                e.CellStyle.Font = new Font(dgvStaff.Font, FontStyle.Italic);
+                _italicFont ??= new Font(dgvStaff.Font, FontStyle.Italic);
+                e.CellStyle.Font = _italicFont;
             }
         }
         private void btnExport_Click(object sender, EventArgs e)
@@ -284,17 +293,17 @@ namespace DoraCom.HR
         private void InitFilters()
         {
             _loading = true;
-
+            //Cherin 26/12/2026: nạp danh sách phòng ban từ cơ sở dữ liệu
             var depts = new List<string> { "Tất cả" };
             depts.AddRange(StaffService.GetDepts());
             cboDeptFilter.DataSource = depts;
-
+            //Cherin 26/12/2026: nạp danh sách trạng thái nhân viên
             cboStatusFilter.DataSource = new List<string> { "Tất cả", "Đang làm", "Đã nghỉ" };
             cboStatusFilter.SelectedIndex = 1;      // mặc định chỉ hiện người đang làm
 
             _loading = false;
         }
-
+        //Cherin 26/12/2026: khi thay đổi bộ lọc thì nạp lại danh sách nhân viên
         private void Filter_Changed(object? sender, EventArgs e)
         {
             if (!_loading) LoadStaff(_keyword);
