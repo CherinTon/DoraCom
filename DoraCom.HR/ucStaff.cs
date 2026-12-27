@@ -23,7 +23,7 @@ namespace DoraCom.HR
             StyleButton(btnResetPw, Color.FromArgb(100, 110, 125));
             StyleButton(btnRefresh, Color.FromArgb(100, 110, 125));
             StyleButton(btnExport, Color.FromArgb(16, 124, 65));   // xanh Excel
-
+            StyleButton(btnSyncAcc, Color.FromArgb(100, 110, 125));
             Load += ucStaff_Load;
         }
         //Cherin 26/12/2026: load dữ liệu nhân viên khi mở trang HR
@@ -33,8 +33,39 @@ namespace DoraCom.HR
             InitFilters();
             cboDeptFilter.SelectedIndexChanged += Filter_Changed;
             cboStatusFilter.SelectedIndexChanged += Filter_Changed;
+            btnSyncAcc.Visible = AuthService.CanEditStaff;
             LoadStaff(_keyword);
             UpdateClock();
+            //Cherin 27/12/2026: Giữ nút hiện nhưng chỉ HR bấm được
+            bool canEdit = AuthService.CanEditStaff;
+            foreach (var b in new[] { btnAdd, btnEdit, btnResign, btnDelete, btnResetPw, btnSyncAcc })
+            {
+                b.Enabled = canEdit;
+                if (!canEdit)
+                {
+                    //b.BackColor = Color.FromArgb(190, 195, 205);   // xám nhạt
+                    //b.ForeColor = Color.FromArgb(120, 125, 135);
+                    b.Cursor = Cursors.No;
+                }
+            }
+        }
+        //Cherin 27/12/2026: đồng bộ tài khoản cho nhân viên chưa có tài khoản
+        private void btnSyncAcc_Click(object sender, EventArgs e)
+        {
+            var ok = MessageBox.Show(
+                "Tạo tài khoản (mật khẩu mặc định) cho mọi nhân viên chưa có tài khoản?",
+                "Đồng bộ tài khoản", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (ok != DialogResult.Yes) return;
+
+            try
+            {
+                int n = AccountService.CreateMissingAccounts();
+                MessageBox.Show($"Đã tạo {n} tài khoản mới.");
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
         // frmHR gọi hàm này khi người dùng gõ vào ô tìm kiếm
         public void Search(string keyword)
@@ -180,8 +211,18 @@ namespace DoraCom.HR
                 MessageBoxDefaultButton.Button2);
             if (ok != DialogResult.Yes) return;
 
-            StaffService.Resign(id, DateOnly.FromDateTime(DateTime.Today));
-            LoadStaff(_keyword);
+            //StaffService.Resign(id, DateOnly.FromDateTime(DateTime.Today));
+            //LoadStaff(_keyword);
+            // Cherin 27/12/2026: thêm try catch để bắt lỗi quyền
+            try
+            {
+                StaffService.Resign(id, DateOnly.FromDateTime(DateTime.Today));
+                LoadStaff(_keyword);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show(ex.Message, "Không có quyền");
+            }
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -194,10 +235,22 @@ namespace DoraCom.HR
                 MessageBoxDefaultButton.Button2);
             if (ok != DialogResult.Yes) return;
 
-            if (!StaffService.Delete(id, out string error))
-                MessageBox.Show(error, "Không xóa được", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            else
-                LoadStaff(_keyword);
+            //if (!StaffService.Delete(id, out string error))
+            //    MessageBox.Show(error, "Không xóa được", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //else
+            //    LoadStaff(_keyword);
+            //Cherin 27/12/2026: thêm try catch để bắt lỗi quyền
+            try
+            {
+                if (!StaffService.Delete(id, out string error))
+                    MessageBox.Show(error, "Không xóa được", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                else
+                    LoadStaff(_keyword);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show(ex.Message, "Không có quyền");
+            }
         }
 
         private void btnResetPw_Click(object sender, EventArgs e)
@@ -284,7 +337,7 @@ namespace DoraCom.HR
         //Cherin 26/12/2026: double click vào 1 nhân viên sẽ hiện ra cập nhật thông tin
         private void dgvStaff_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;   // bỏ qua khi nhấp đúp vào dòng tiêu đề cột
+            if (e.RowIndex < 0 || !AuthService.CanEditStaff) return;   // bỏ qua khi nhấp đúp vào dòng tiêu đề cột
             btnEdit.PerformClick();       // dùng lại đúng logic của nút Cập nhật
         }
         //Cherin 26/12/2026: thêm combobox lọc phòng ban và trạng thái

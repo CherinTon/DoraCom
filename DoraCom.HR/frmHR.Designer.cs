@@ -103,7 +103,7 @@
             pnlLeft.Dock = DockStyle.Left;
             pnlLeft.Location = new Point(0, 75);
             pnlLeft.Name = "pnlLeft";
-            pnlLeft.Size = new Size(200, 587);
+            pnlLeft.Size = new Size(200, 687);
             pnlLeft.TabIndex = 1;
             // 
             // btnMenuStaff
@@ -179,7 +179,7 @@
             pnlContent.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             pnlContent.Location = new Point(200, 75);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(1284, 587);
+            pnlContent.Size = new Size(1284, 687);
             pnlContent.TabIndex = 2;
             // 
             // dgvNhanVien
@@ -195,7 +195,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            ClientSize = new Size(1484, 662);
+            ClientSize = new Size(1484, 762);
             Controls.Add(pnlContent);
             Controls.Add(pnlLeft);
             Controls.Add(pnlTop);

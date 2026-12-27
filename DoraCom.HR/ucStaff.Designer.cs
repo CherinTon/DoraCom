@@ -40,6 +40,7 @@
             flowRight = new FlowLayoutPanel();
             cboDeptFilter = new ComboBox();
             cboStatusFilter = new ComboBox();
+            btnSyncAcc = new Button();
             btnExport = new Button();
             flowLeft = new FlowLayoutPanel();
             tlpStatus = new TableLayoutPanel();
@@ -79,7 +80,7 @@
             // 
             // btnRefresh
             // 
-            btnRefresh.Location = new Point(286, 22);
+            btnRefresh.Location = new Point(422, 22);
             btnRefresh.Margin = new Padding(0, 8, 8, 0);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(130, 40);
@@ -90,7 +91,7 @@
             // 
             // btnResetPw
             // 
-            btnResetPw.Location = new Point(424, 22);
+            btnResetPw.Location = new Point(562, 22);
             btnResetPw.Margin = new Padding(0, 8, 8, 0);
             btnResetPw.Name = "btnResetPw";
             btnResetPw.Size = new Size(130, 40);
@@ -163,14 +164,14 @@
             flowRight.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             flowRight.Controls.Add(cboDeptFilter);
             flowRight.Controls.Add(cboStatusFilter);
+            flowRight.Controls.Add(btnSyncAcc);
             flowRight.Controls.Add(btnRefresh);
-            flowRight.Controls.Add(btnResetPw);
             flowRight.Controls.Add(btnExport);
             flowRight.Dock = DockStyle.Right;
-            flowRight.Location = new Point(469, 0);
+            flowRight.Location = new Point(471, 0);
             flowRight.Name = "flowRight";
             flowRight.Padding = new Padding(10, 14, 10, 0);
-            flowRight.Size = new Size(710, 68);
+            flowRight.Size = new Size(708, 68);
             flowRight.TabIndex = 8;
             flowRight.WrapContents = false;
             // 
@@ -194,9 +195,19 @@
             cboStatusFilter.Size = new Size(110, 26);
             cboStatusFilter.TabIndex = 8;
             // 
+            // btnSyncAcc
+            // 
+            btnSyncAcc.Location = new Point(289, 17);
+            btnSyncAcc.Name = "btnSyncAcc";
+            btnSyncAcc.Size = new Size(130, 40);
+            btnSyncAcc.TabIndex = 9;
+            btnSyncAcc.Text = "Đồng bộ";
+            btnSyncAcc.UseVisualStyleBackColor = true;
+            btnSyncAcc.Click += btnSyncAcc_Click;
+            // 
             // btnExport
             // 
-            btnExport.Location = new Point(562, 22);
+            btnExport.Location = new Point(560, 22);
             btnExport.Margin = new Padding(0, 8, 8, 0);
             btnExport.Name = "btnExport";
             btnExport.Size = new Size(130, 40);
@@ -213,11 +224,12 @@
             flowLeft.Controls.Add(btnEdit);
             flowLeft.Controls.Add(btnDelete);
             flowLeft.Controls.Add(btnResign);
+            flowLeft.Controls.Add(btnResetPw);
             flowLeft.Dock = DockStyle.Left;
             flowLeft.Location = new Point(0, 0);
             flowLeft.Name = "flowLeft";
             flowLeft.Padding = new Padding(10, 14, 10, 0);
-            flowLeft.Size = new Size(572, 68);
+            flowLeft.Size = new Size(710, 68);
             flowLeft.TabIndex = 7;
             flowLeft.WrapContents = false;
             // 
@@ -322,5 +334,6 @@
         private System.Windows.Forms.Timer timerClock;
         private Label lblClock;
         private Panel pnlGrid;
+        private Button btnSyncAcc;
     }
 }
