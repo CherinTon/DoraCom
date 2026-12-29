@@ -6,8 +6,13 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoraCom.Core", "..\DoraCom.Core\DoraCom.Core.csproj", "{9DE0F0B3-4654-46B8-A9E2-C2FA73F6A8EB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoraCom.Login", "..\DoraCom.Login\DoraCom.Login.csproj", "{60B59EAC-7135-4410-A642-E6A5A80D58B7}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2A248417-E934-464F-835C-EC703CC38B97} = {2A248417-E934-464F-835C-EC703CC38B97}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoraCom.HR", "DoraCom.HR\DoraCom.HR.csproj", "{7FB5C8E1-D939-4FDA-B112-7B71A5693AB3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoraCom.IT", "DoraCom.IT\DoraCom.IT.csproj", "{2A248417-E934-464F-835C-EC703CC38B97}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +32,10 @@ Global
 		{7FB5C8E1-D939-4FDA-B112-7B71A5693AB3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7FB5C8E1-D939-4FDA-B112-7B71A5693AB3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7FB5C8E1-D939-4FDA-B112-7B71A5693AB3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A248417-E934-464F-835C-EC703CC38B97}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A248417-E934-464F-835C-EC703CC38B97}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A248417-E934-464F-835C-EC703CC38B97}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A248417-E934-464F-835C-EC703CC38B97}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

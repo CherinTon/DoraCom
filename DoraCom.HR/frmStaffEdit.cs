@@ -27,7 +27,7 @@ namespace DoraCom.HR
             cboGender.Items.AddRange(new object[] { "Nam", "Nữ" });
             cboGender.SelectedIndex = 0;
 
-            cboTitle.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboTitle.DropDownStyle = ComboBoxStyle.DropDown;
             cboTitle.DataSource = TitleCatalog.Titles;
             cboTitle.SelectedIndex = 0;      // mặc định chọn "Nhân viên"
             //cherin 27/12/2026: kiểm tra quyền HR mới được thêm/sửa nhân viên
@@ -120,7 +120,8 @@ namespace DoraCom.HR
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (_editId != null && txtStaffId.Text.Trim() != _editId)
+            //if (_editId != null && txtStaffId.Text.Trim() != _editId)
+            if (string.IsNullOrWhiteSpace(cboTitle.Text))
             {
                 MessageBox.Show("Bạn đã đổi mã nhân viên. Vui lòng bấm Tìm kiếm để nạp thông tin trước khi lưu.");
                 return;
@@ -146,7 +147,7 @@ namespace DoraCom.HR
                 Phone = txtPhone.Text,
                 Email = txtEmail.Text,
                 DiaChi = txtAddress.Text,
-                ChucVu = cboTitle.Text,
+                ChucVu = cboTitle.Text.Trim(),
                 DeptName = cboDept.Text,
                 StartDate = DateOnly.FromDateTime(dtpStart.Value),
                 Lcb = numLcb.Value
