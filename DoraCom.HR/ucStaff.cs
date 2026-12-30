@@ -20,7 +20,6 @@ namespace DoraCom.HR
             StyleButton(btnEdit, Color.FromArgb(31, 111, 190));
             StyleButton(btnResign, Color.FromArgb(240, 150, 30));
             StyleButton(btnDelete, Color.FromArgb(200, 50, 50));
-            StyleButton(btnResetPw, Color.FromArgb(100, 110, 125));
             StyleButton(btnRefresh, Color.FromArgb(100, 110, 125));
             StyleButton(btnExport, Color.FromArgb(16, 124, 65));   // xanh Excel
             StyleButton(btnSyncAcc, Color.FromArgb(100, 110, 125));
@@ -38,7 +37,7 @@ namespace DoraCom.HR
             UpdateClock();
             //Cherin 27/12/2026: Giữ nút hiện nhưng chỉ HR bấm được
             bool canEdit = AuthService.CanEditStaff;
-            foreach (var b in new[] { btnAdd, btnEdit, btnResign, btnDelete, btnResetPw, btnSyncAcc })
+            foreach (var b in new[] { btnAdd, btnEdit, btnResign, btnDelete,  btnSyncAcc })
             {
                 b.Enabled = canEdit;
                 if (!canEdit)
@@ -253,20 +252,7 @@ namespace DoraCom.HR
             }
         }
 
-        private void btnResetPw_Click(object sender, EventArgs e)
-        {
-            var id = SelectedId();
-            if (id == null) return;
-            var ok = MessageBox.Show($"Đặt lại mật khẩu của {id} về mặc định?",
-                "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (ok != DialogResult.Yes) return;
-
-            if (AuthService.ResetPassword(id, out string error))
-                MessageBox.Show("Reset password done!");
-            else
-                MessageBox.Show(error);
-        }
-
+        
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             LoadStaff(_keyword);

@@ -31,7 +31,6 @@
             components = new System.ComponentModel.Container();
             dgvStaff = new DataGridView();
             btnRefresh = new Button();
-            btnResetPw = new Button();
             btnResign = new Button();
             btnDelete = new Button();
             btnEdit = new Button();
@@ -88,17 +87,6 @@
             btnRefresh.Text = "Refresh";
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
-            // 
-            // btnResetPw
-            // 
-            btnResetPw.Location = new Point(562, 22);
-            btnResetPw.Margin = new Padding(0, 8, 8, 0);
-            btnResetPw.Name = "btnResetPw";
-            btnResetPw.Size = new Size(130, 40);
-            btnResetPw.TabIndex = 4;
-            btnResetPw.Text = "Reset password";
-            btnResetPw.UseVisualStyleBackColor = true;
-            btnResetPw.Click += btnResetPw_Click;
             // 
             // btnResign
             // 
@@ -224,12 +212,11 @@
             flowLeft.Controls.Add(btnEdit);
             flowLeft.Controls.Add(btnDelete);
             flowLeft.Controls.Add(btnResign);
-            flowLeft.Controls.Add(btnResetPw);
             flowLeft.Dock = DockStyle.Left;
             flowLeft.Location = new Point(0, 0);
             flowLeft.Name = "flowLeft";
             flowLeft.Padding = new Padding(10, 14, 10, 0);
-            flowLeft.Size = new Size(710, 68);
+            flowLeft.Size = new Size(572, 68);
             flowLeft.TabIndex = 7;
             flowLeft.WrapContents = false;
             // 
@@ -318,7 +305,6 @@
 
         private DataGridView dgvStaff;
         private Button btnRefresh;
-        private Button btnResetPw;
         private Button btnResign;
         private Button btnDelete;
         private Button btnEdit;

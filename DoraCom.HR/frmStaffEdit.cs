@@ -28,7 +28,8 @@ namespace DoraCom.HR
             cboGender.SelectedIndex = 0;
 
             cboTitle.DropDownStyle = ComboBoxStyle.DropDown;
-            cboTitle.DataSource = TitleCatalog.Titles;
+            //cboTitle.DataSource = TitleCatalog.Titles;
+            cboTitle.DataSource = StaffService.GetTitles();
             cboTitle.SelectedIndex = 0;      // mặc định chọn "Nhân viên"
             //cherin 27/12/2026: kiểm tra quyền HR mới được thêm/sửa nhân viên
             if (!AuthService.CanEditStaff)
