@@ -55,12 +55,15 @@ public class frmIT : Form
         _shell.AddItem("dept", "Bộ phận", "Departments", () => new ucCatalog(CatalogKind.Department));
         _shell.AddItem("title", "Chức vụ", "Job Titles", () => new ucCatalog(CatalogKind.Title));
 
+        _shell.AddGroup("Sản xuất");
+        _shell.AddItem("help", "Lưu trình sản xuất", "Routing", () => Soon("",
+            "Tiếp nhận và xử lý yêu cầu do nhân viên gửi từ web SFCS, phân công kỹ thuật viên.", "giai đoạn 3"));
+
         _shell.AddGroup("Thiết bị - hạ tầng"); 
         _shell.AddItem("asset", "Thiết bị - tài sản", "IT Assets", () => new ucAssets());
         _shell.AddItem("net", "Mạng - hạ tầng", "Network", () => Soon("Mạng - hạ tầng (Network - Infrastructure)",
             "Server, switch, router, địa chỉ IP, VLAN, Wi-Fi, sơ đồ mạng.", "giai đoạn 5"));
-        _shell.AddItem("sw", "Phần mềm - bản quyền", "Software & Licenses", () => Soon("Phần mềm - bản quyền",
-            "Danh sách phần mềm, license, ngày hết hạn, máy đã cài đặt.", "giai đoạn 5"));
+        _shell.AddItem("sw", "Phần mềm - bản quyền", "Software & Licenses", () => new ucLicenses());
 
         _shell.AddGroup("Hỗ trợ - bảo trì");
         _shell.AddItem("help", "Hỗ trợ kỹ thuật", "Helpdesk", () => Soon("Hỗ trợ kỹ thuật (Helpdesk)",

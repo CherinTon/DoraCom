@@ -123,6 +123,7 @@ namespace DoraCom.HR
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
             if (_currentPage is ucStaff staff) staff.Search(txtSearch.Text);
+            if (_currentPage is ucAttendance attendance) attendance.Search(txtSearch.Text);
         }
         // Căn ô tìm kiếm ra giữa thanh trên, tên người dùng sát mép phải
         private void LayoutTopBar()
@@ -155,6 +156,11 @@ namespace DoraCom.HR
         {
             base.OnFormClosed(e);
             _homeImage?.Dispose();
+        }
+
+        private void btnAttendanceData_Click(object sender, EventArgs e)
+        {
+            ShowPage(new ucAttendance(), (Button)sender);
         }
     }
 }

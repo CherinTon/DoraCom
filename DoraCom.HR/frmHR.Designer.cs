@@ -34,7 +34,7 @@
             lblBrand = new Label();
             pnlLeft = new Panel();
             btnMenuStaff = new Button();
-            btnMenuTime = new Button();
+            btnAttendanceData = new Button();
             btnMenuPayroll = new Button();
             btnMenuReport = new Button();
             pnlContent = new Panel();
@@ -97,7 +97,7 @@
             // 
             pnlLeft.BackColor = Color.FromArgb(38, 70, 110);
             pnlLeft.Controls.Add(btnMenuStaff);
-            pnlLeft.Controls.Add(btnMenuTime);
+            pnlLeft.Controls.Add(btnAttendanceData);
             pnlLeft.Controls.Add(btnMenuPayroll);
             pnlLeft.Controls.Add(btnMenuReport);
             pnlLeft.Dock = DockStyle.Left;
@@ -123,21 +123,22 @@
             btnMenuStaff.UseVisualStyleBackColor = true;
             btnMenuStaff.Click += btnMenuStaff_Click;
             // 
-            // btnMenuTime
+            // btnAttendanceData
             // 
-            btnMenuTime.Dock = DockStyle.Top;
-            btnMenuTime.FlatAppearance.BorderSize = 0;
-            btnMenuTime.FlatStyle = FlatStyle.Flat;
-            btnMenuTime.Font = new Font("Consolas", 11.25F);
-            btnMenuTime.ForeColor = Color.White;
-            btnMenuTime.Location = new Point(0, 120);
-            btnMenuTime.Name = "btnMenuTime";
-            btnMenuTime.Padding = new Padding(5, 0, 5, 0);
-            btnMenuTime.Size = new Size(200, 60);
-            btnMenuTime.TabIndex = 2;
-            btnMenuTime.Text = "Dữ liệu chấm công";
-            btnMenuTime.TextAlign = ContentAlignment.MiddleLeft;
-            btnMenuTime.UseVisualStyleBackColor = true;
+            btnAttendanceData.Dock = DockStyle.Top;
+            btnAttendanceData.FlatAppearance.BorderSize = 0;
+            btnAttendanceData.FlatStyle = FlatStyle.Flat;
+            btnAttendanceData.Font = new Font("Consolas", 11.25F);
+            btnAttendanceData.ForeColor = Color.White;
+            btnAttendanceData.Location = new Point(0, 120);
+            btnAttendanceData.Name = "btnAttendanceData";
+            btnAttendanceData.Padding = new Padding(5, 0, 5, 0);
+            btnAttendanceData.Size = new Size(200, 60);
+            btnAttendanceData.TabIndex = 2;
+            btnAttendanceData.Text = "Dữ liệu chấm công";
+            btnAttendanceData.TextAlign = ContentAlignment.MiddleLeft;
+            btnAttendanceData.UseVisualStyleBackColor = true;
+            btnAttendanceData.Click += btnAttendanceData_Click;
             // 
             // btnMenuPayroll
             // 
@@ -223,7 +224,7 @@
         private Label lblBrand;
         private Button btnMenuReport;
         private Button btnMenuStaff;
-        private Button btnMenuTime;
+        private Button btnAttendanceData;
         private Button btnMenuPayroll;
         private DataGridView dgvNhanVien;
         private Core.ucUserBar userBar;

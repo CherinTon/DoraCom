@@ -14,6 +14,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoraCom.HR", "DoraCom.HR\Do
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoraCom.IT", "DoraCom.IT\DoraCom.IT.csproj", "{2A248417-E934-464F-835C-EC703CC38B97}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoraCom.Data", "..\DoraCom.Data\DoraCom.Data.csproj", "{03EBED59-088C-42DF-AB8C-39CA9A69B816}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoraCom.Web", "..\DoraCom.Web\DoraCom.Web.csproj", "{A924F79B-ED1A-42E2-8826-E82BFA07B340}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,6 +40,14 @@ Global
 		{2A248417-E934-464F-835C-EC703CC38B97}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2A248417-E934-464F-835C-EC703CC38B97}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2A248417-E934-464F-835C-EC703CC38B97}.Release|Any CPU.Build.0 = Release|Any CPU
+		{03EBED59-088C-42DF-AB8C-39CA9A69B816}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{03EBED59-088C-42DF-AB8C-39CA9A69B816}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{03EBED59-088C-42DF-AB8C-39CA9A69B816}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{03EBED59-088C-42DF-AB8C-39CA9A69B816}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A924F79B-ED1A-42E2-8826-E82BFA07B340}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A924F79B-ED1A-42E2-8826-E82BFA07B340}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A924F79B-ED1A-42E2-8826-E82BFA07B340}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A924F79B-ED1A-42E2-8826-E82BFA07B340}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
