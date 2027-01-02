@@ -99,7 +99,7 @@ public class ucAttendance : UserControl
             (nghi > 0 ? $" ({nghi} đã nghỉ việc)" : "") + $"   |   Từ {Period}";
         Headers(_grid, "end_date:Ngày nghỉ việc");
         Headers(_grid, "staff_id:Mã NV", "ho_ten:Họ tên", "dept_name:Phòng ban", "total_days:Tổng công",
-            "leave_days:Nghỉ phép", "absent_days:Vắng", "late_times:Lần muộn", "late_minutes:Phút muộn",
+            "leave_days:Nghỉ phép", "absent_days:Nghỉ không phép", "late_times:Lần muộn", "late_minutes:Phút muộn",
             "early_times:Lần về sớm", "ot_hours:Giờ tăng ca");
     }
 
@@ -141,9 +141,9 @@ public class ucAttendance : UserControl
             StartPosition = FormStartPosition.CenterParent, MaximizeBox = false, MinimizeBox = false
         };
         var type = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Left = 110, Top = 15, Width = 190 };
-        type.Items.AddRange(new object[] { "Đi làm", "Nghỉ phép", "Vắng" });
+        type.Items.AddRange(new object[] { "Đi làm", "Nghỉ phép", "Nghỉ không phép" });
         var status = day["status"].ToString();
-        type.SelectedItem = status is "Nghỉ phép" or "Vắng" ? status : "Đi làm";
+        type.SelectedItem = status is "Nghỉ phép" or "Nghỉ không phép" ? status : "Đi làm";
         var tin = new TextBox { Text = day["check_in"].ToString(), Left = 110, Top = 55, Width = 190 };
         var tout = new TextBox { Text = day["check_out"].ToString(), Left = 110, Top = 95, Width = 190 };
         var ok = new Button { Text = "Lưu", Left = 225, Top = 135, DialogResult = DialogResult.OK };

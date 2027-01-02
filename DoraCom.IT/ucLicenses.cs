@@ -10,6 +10,8 @@ public class ucLicenses : UserControl, IShellPage
     public string StatusText { get; private set; } = "";
     public event EventHandler? StatusChanged;
 
+
+
     private static DataGridView NewGrid() => new()
     {
         Dock = DockStyle.Fill, ReadOnly = true, MultiSelect = false, AllowUserToAddRows = false,
@@ -51,6 +53,8 @@ public class ucLicenses : UserControl, IShellPage
             if (e.RowIndex >= 0 && edit && Row is { } r) Run(() => Edit(r));
         };
 
+        _grid.Sorted += (_, _) => Number();
+
         Controls.Add(_grid);
         Controls.Add(bar);
         _grid.RowPrePaint += (_, e) =>
@@ -90,10 +94,30 @@ public class ucLicenses : UserControl, IShellPage
             if (g.Columns[p[0]] is { } col) col.HeaderText = p[1];
         }
     }
+    //Cherin 01012027: Sắp xếp hiển thị các cột theo thứ tự
+    private void ArrangeColumns()
+    {
+        string[] order = ["stt", "software_code", "software_name", "vendor", "license_type",
+        "category", "managed_by_dept", "billing_cycle", "account_email", "purchase_date",
+        "invoice_no", "seats", "used", "remain", "expire_date", "state", "price", "note"];
+        for (int i = 0; i < order.Length; i++)
+            if (_grid.Columns[order[i]] is { } c) c.DisplayIndex = i;
 
+        if (_grid.Columns["stt"] is { } stt) stt.HeaderText = "STT";
+        if (_grid.Columns["software_name"] is { } name) name.HeaderText = "Tên PM";
+        if (_grid.Columns["seats"] is { } seats) seats.HeaderText = "Số bản đã mua";
+        Number();
+    }
+
+    private void Number()
+    {
+        int n = 1;
+        foreach (DataGridViewRow row in _grid.Rows) row.Cells["stt"].Value = n++;
+    }
     private void Reload()
     {
         var t = LicenseService.GetAll(_keyword);
+        t.Columns.Add("stt", typeof(int));
         _filter.Apply(t);
         _grid.DataSource = t;
         Headers(_grid, "software_code:Mã PM", "category:Nhóm PM", "billing_cycle:Chu kỳ",
@@ -114,6 +138,8 @@ public class ucLicenses : UserControl, IShellPage
         StatusText = $"Phần mềm: {rows.Count} | Hết hạn: {rows.Count(r => (string)r["state"] == "Hết hạn")}" +
             $" | Sắp hết hạn (30 ngày): {rows.Count(r => (string)r["state"] == "Sắp hết hạn")}";
         StatusChanged?.Invoke(this, EventArgs.Empty);
+
+        ArrangeColumns();
     }
 
     private void Edit(DataRowView? r)

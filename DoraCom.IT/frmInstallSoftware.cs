@@ -9,7 +9,7 @@ public class frmInstallSoftware : Form
     private readonly TextBox _search = new() { PlaceholderText = "Mã TS, mã NV, họ tên, vị trí", Width = 300 };
     private readonly DataGridView _grid = new()
     {
-        Dock = DockStyle.Fill, ReadOnly = true, MultiSelect = false, AllowUserToAddRows = false,
+        Dock = DockStyle.Fill, ReadOnly = true, MultiSelect = true, AllowUserToAddRows = false,
         RowHeadersVisible = false, BackgroundColor = Color.White,
         SelectionMode = DataGridViewSelectionMode.FullRowSelect,
         AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
@@ -26,7 +26,12 @@ public class frmInstallSoftware : Form
         var ok = new Button { Text = "Cài đặt", AutoSize = true };
         var cancel = new Button { Text = "Hủy", AutoSize = true, DialogResult = DialogResult.Cancel };
         var bottom = new FlowLayoutPanel { Dock = DockStyle.Bottom, AutoSize = true, Padding = new Padding(8) };
-        bottom.Controls.AddRange(new Control[] { ok, cancel });
+        var all = new Button { Text = "Chọn tất cả", AutoSize = true };
+        var count = new Label { AutoSize = true, Margin = new Padding(12, 7, 0, 0), Text = "Đã chọn: 0 máy" };
+        bottom.Controls.AddRange(new Control[] { all, ok, cancel, count });
+        all.Click += (_, _) => _grid.SelectAll();
+        _grid.SelectionChanged += (_, _) => count.Text = $"Đã chọn: {_grid.SelectedRows.Count} máy";
+        _grid.DataBindingComplete += (_, _) => _grid.ClearSelection();   // không tự chọn sẵn
         CancelButton = cancel;
         Controls.Add(_grid);
         Controls.Add(top);
@@ -36,11 +41,13 @@ public class frmInstallSoftware : Form
         _search.TextChanged += (_, _) => Run(Reload);
         ok.Click += (_, _) => Run(() =>
         {
-            if (_grid.CurrentRow?.DataBoundItem is not DataRowView v)
-                throw new InvalidOperationException("Hãy chọn máy cần cài.");
-            if (MessageBox.Show($"Cài {softwareName} vào {v["asset_code"]} - {v["ho_ten"]}?",
+            var ids = _grid.SelectedRows.Cast<DataGridViewRow>()
+                .Select(x => (int)((DataRowView)x.DataBoundItem!)["id"]).ToArray();
+            if (ids.Length == 0) throw new InvalidOperationException("Hãy chọn máy cần cài.");
+            if (MessageBox.Show($"Cài {softwareName} vào {ids.Length} máy?",
                     "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
-            LicenseService.Install(softwareId, (int)v["id"]);
+            int done = SoftwareInstallService.InstallMany(softwareId, ids);
+            MessageBox.Show($"Đã ghi nhận cài cho {done} máy.", "Thông báo");
             DialogResult = DialogResult.OK;
         });
         Load += (_, _) => Run(() =>
